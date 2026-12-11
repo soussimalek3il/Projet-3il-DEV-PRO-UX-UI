@@ -1,0 +1,29 @@
+{
+    "name": "tmp-backend",
+    "version": "1.0.0",
+    "description": "Backend du projet fil rouge TMP : Node.js, Express, API REST v1 et Prisma (séances 9 à 12)",
+    "type": "module",
+    "main": "src/app.js",
+    "scripts": {
+        "start": "node src/app.js",
+        "dev": "node --watch src/app.js",
+        "test": "node --test",
+        "demo:seance9": "node src/demo/seance9.js",
+        "demo:async": "node src/demo/asyncDemo.js",
+        "db:migrate": "prisma migrate dev",
+        "db:generate": "prisma generate",
+        "db:seed": "node prisma/seed.js",
+        "db:check": "node scripts/db-check.js",
+        "db:studio": "prisma studio"
+    },
+    "engines": {
+        "node": ">=20.12"
+    },
+    "dependencies": {
+        "@prisma/client": "^6.19.0",
+        "express": "^5.1.0"
+    },
+    "devDependencies": {
+        "prisma": "^6.19.0"
+    }
+}

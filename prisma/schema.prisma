@@ -1,0 +1,60 @@
+// =====================================================================
+//  Schéma Prisma du projet TMP (séance 12)
+//
+//  Ce fichier décrit la base de données : les tables (model), leurs
+//  colonnes, les relations et les contraintes.
+//  Après chaque modification :  npx prisma migrate dev --name <nom>
+// =====================================================================
+
+// Générateur : produit le client JavaScript (@prisma/client),
+// utilisé dans le code avec prisma.teacher.findMany(), etc.
+generator client {
+  provider = "prisma-client-js"
+}
+
+// Source de données : MySQL. L'URL de connexion est lue dans le fichier .env
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+
+// ---------------------------------------------------------------------
+// Enseignant. Un enseignant peut avoir plusieurs matières (relation 1 -> N).
+// ---------------------------------------------------------------------
+model Teacher {
+  id        Int       @id @default(autoincrement()) // clé primaire, générée automatiquement
+  nom       String
+  prenom    String
+  email     String    @unique // deux enseignants ne peuvent pas avoir le même email
+  bureau    String
+  telephone String? // "?" = champ optionnel (NULL autorisé)
+  createdAt DateTime  @default(now()) // date de création, remplie automatiquement
+  updatedAt DateTime  @updatedAt // date de dernière modification, mise à jour automatiquement
+
+  subjects  Subject[] // côté "1" de la relation : les matières de l'enseignant
+}
+
+// ---------------------------------------------------------------------
+// Matière. teacherId est la clé étrangère vers Teacher.
+// ---------------------------------------------------------------------
+model Subject {
+  id        Int      @id @default(autoincrement())
+  code      String   @unique // ex. : JS101
+  title     String
+  hours     Int
+  teacherId Int? // optionnel : une matière peut ne pas encore avoir d'enseignant
+  teacher   Teacher? @relation(fields: [teacherId], references: [id], onDelete: SetNull)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+// ---------------------------------------------------------------------
+// Message (annonce).
+// ---------------------------------------------------------------------
+model Message {
+  id        Int      @id @default(autoincrement())
+  title     String
+  content   String   @db.Text // texte long : TEXT au lieu de VARCHAR(191)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}

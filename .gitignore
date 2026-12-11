@@ -1,0 +1,14 @@
+# Dépendances (recréées avec npm install)
+node_modules/
+
+# Variables d'environnement locales (mots de passe…)
+.env
+
+# Journaux et fichiers système
+*.log
+.DS_Store
+Thumbs.db
+
+# Éditeurs
+.idea/
+.vscode/

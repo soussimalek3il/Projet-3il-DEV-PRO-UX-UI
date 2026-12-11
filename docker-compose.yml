@@ -1,0 +1,19 @@
+# MySQL local pour la séance 12 (optionnel : utile si MySQL n'est pas installé).
+#     Démarrer : docker compose up -d
+#     Arrêter  : docker compose down        (les données sont conservées)
+# Correspond à DATABASE_URL="mysql://root:root@localhost:3306/tmp_db"
+services:
+  mysql:
+    image: mysql:8.4
+    container_name: tmp-mysql
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: tmp_db
+    ports:
+      - "3306:3306"
+    volumes:
+      - tmp-mysql-data:/var/lib/mysql
+
+volumes:
+  tmp-mysql-data:

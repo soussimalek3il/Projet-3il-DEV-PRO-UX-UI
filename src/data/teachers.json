@@ -1,0 +1,34 @@
+[
+  {
+    "id": 1,
+    "nom": "RUCHAUD",
+    "prenom": "WILLIAM",
+    "email": "RUCHAUD@3IL.fr",
+    "bureau": "B105",
+    "telephone": "0611223344"
+  },
+  {
+    "id": 2,
+    "nom": "CHABAL",
+    "prenom": "THEO",
+    "email": "CHABAL@3IL.fr",
+    "bureau": "A203",
+    "telephone": null
+  },
+  {
+    "id": 3,
+    "nom": "Durand",
+    "prenom": "Marie",
+    "email": "marie@tmp.fr",
+    "bureau": "B105",
+    "telephone": "0677889900"
+  },
+  {
+    "id": 4,
+    "nom": "HILAIRE",
+    "prenom": "Guilaume",
+    "email": "HILAIRE@3IL.fr",
+    "bureau": "C404",
+    "telephone": "0611223344"
+  }
+]

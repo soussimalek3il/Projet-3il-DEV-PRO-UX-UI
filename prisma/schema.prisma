@@ -17,21 +17,20 @@ datasource db {
   provider = "mysql"
   url      = env("DATABASE_URL")
 }
-
 // ---------------------------------------------------------------------
 // Enseignant. Un enseignant peut avoir plusieurs matières (relation 1 -> N).
 // ---------------------------------------------------------------------
 model Teacher {
-  id        Int       @id @default(autoincrement()) // clé primaire, générée automatiquement
+  id        Int      @id @default(autoincrement()) // clé primaire, générée automatiquement
   nom       String
   prenom    String
-  email     String    @unique // deux enseignants ne peuvent pas avoir le même email
+  email     String   @unique // deux enseignants ne peuvent pas avoir le même email
   bureau    String
   telephone String? // "?" = champ optionnel (NULL autorisé)
-  createdAt DateTime  @default(now()) // date de création, remplie automatiquement
-  updatedAt DateTime  @updatedAt // date de dernière modification, mise à jour automatiquement
+  createdAt DateTime @default(now()) // date de création, remplie automatiquement
+  updatedAt DateTime @updatedAt // date de dernière modification, mise à jour automatiquement
 
-  subjects  Subject[] // côté "1" de la relation : les matières de l'enseignant
+  subjects Subject[] // côté "1" de la relation : les matières de l'enseignant
 }
 
 // ---------------------------------------------------------------------
